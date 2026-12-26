@@ -294,6 +294,8 @@ lemma empiricalRademacherComplexity_eq_without_abs_of_neg_closed
 -- Equip with the discrete sigma-algebra
 noncomputable instance : MeasurableSpace (Signs n) := ⊤
 
+-- `notation3` documents the pretty printer it generates; no role suggestions for that docstring.
+set_option doc.verso.suggestions false in
 local notation3 "𝙋" => (signVecPMF n).toMeasure
 
 /--

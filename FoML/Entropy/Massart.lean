@@ -99,6 +99,8 @@ namespace MassartNotation
 open MeasureTheory
 
 -- probability space for Rademacher signs
+-- `notation3` documents the pretty printer it generates; no role suggestions for that docstring.
+set_option doc.verso.suggestions false in
 local notation3 "Ωᵣ" => Signs m
 
 -- random increments Y i j : Ωᵣ → ℝ
