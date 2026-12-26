@@ -26,6 +26,10 @@ package «FoML» where
   -- add any package configuration options here
   leanOptions := options
   moreServerOptions := linter
+  -- Mathlib (v4.37.0) sets `requiresModuleSystem`; the files of this library do not use the
+  -- module system. Without this option Lake warns about every Mathlib import of every file, and
+  -- the warnings are repeated along the import graph until `lake build` runs out of stack.
+  allowNonModules := true
 
 require mathlib from git
   "https://github.com/leanprover-community/mathlib4.git" @ "v4.37.0"
