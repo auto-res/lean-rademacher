@@ -339,10 +339,12 @@ theorem expectation_sup_sum_sub_le [Nonempty ι] [Countable ι] (hf : ∀ i, Mea
     rw [h1]
     simp_rw [h2]
     rw [integral_add hAint (integrable_const _)]; simp; ring
-  calc μⁿ[fun ω : Fin n → Ω ↦ ⨆ i, (∑ k : Fin n, f i (X (ω k)) - n • μ[fun ω' ↦ f i (X ω')])]
+  -- Stated before the `calc` block: elaborating this step inside `calc` is very slow.
+  have h0 : μⁿ[fun ω : Fin n → Ω ↦ ⨆ i, (∑ k : Fin n, f i (X (ω k)) - n • μ[fun ω' ↦ f i (X ω')])]
       = μⁿ[fun ω : Fin n → Ω ↦ ⨆ i,
           μⁿ[fun ω' : Fin n → Ω ↦ ∑ k : Fin n, (f i (X (ω k)) - f i (X (ω' k)))]] := by
-        congr 1; funext ω; exact iSup_congr fun i ↦ hA1 ω i
+    congr 1; funext ω; exact iSup_congr fun i ↦ hA1 ω i
+  calc _ = _ := h0
     _ ≤ _ := hB
     _ = _ := hC
     _ = _ := hD
@@ -508,9 +510,9 @@ theorem measurable_empiricalRademacherComplexity_without_abs_comp [Countable ι]
     (hf : ∀ i, Measurable (f i ∘ X)) :
     Measurable fun ω : Fin n → Ω ↦ empiricalRademacherComplexity_without_abs n f (X ∘ ω) := by
   unfold empiricalRademacherComplexity_without_abs
-  exact measurable_const.mul (Finset.measurable_sum _ fun σ _ ↦ Measurable.iSup fun i ↦
-    measurable_const.mul (Finset.measurable_sum _ fun k _ ↦
-      measurable_const.mul ((hf i).comp (measurable_pi_apply k))))
+  exact measurable_const.fun_mul (Finset.measurable_sum _ fun σ _ ↦ Measurable.iSup fun i ↦
+    measurable_const.fun_mul (Finset.measurable_sum _ fun k _ ↦
+      measurable_const.fun_mul ((hf i).comp (measurable_pi_apply k))))
 
 /- @[blueprint "lem:rademacher-without-abs-lower-tail"
   (statement := /-- \textbf{Lower tail of the one-sided empirical Rademacher complexity.} For a
@@ -633,7 +635,8 @@ lemma empiricalRademacherComplexity_without_abs_denseRestriction [Nonempty H]
   congr
   ext σ
   apply separableSpaceSup_eq_real
-  exact continuous_const.mul (continuous_finsetSum _ fun k _ ↦ continuous_const.mul (hF (S k)))
+  exact continuous_const.fun_mul
+    (continuous_finsetSum _ fun k _ ↦ continuous_const.fun_mul (hF (S k)))
 
 omit [IsProbabilityMeasure μ] in
 lemma rademacherComplexity_without_abs_denseRestriction [Nonempty H] [TopologicalSpace H]
@@ -656,8 +659,8 @@ lemma oneSidedDeviation_denseRestriction [MeasurableSpace 𝒳] [Nonempty H] [To
   ext S
   dsimp [oneSidedDeviation]
   apply separableSpaceSup_eq_real
-  apply Continuous.sub
-  · exact continuous_const.mul (continuous_finsetSum _ fun k _ ↦ hF_cont (S k))
+  apply Continuous.fun_sub
+  · exact continuous_const.fun_mul (continuous_finsetSum _ fun k _ ↦ hF_cont (S k))
   · have hdominated : ∀ h : H, ∀ᵐ ω : Ω ∂μ, ‖F h (X ω)‖ ≤ b := by
       intro h
       filter_upwards with ω
