@@ -334,7 +334,7 @@ theorem uniform_deviation_tail_bound_countable_of_empirical_complexity
             2 * (-ε ^ 2 * n / (2 * b ^ 2)).exp := by
         ring
       exact h.le
-  all_goals exact le_rfl
+  exact le_rfl
 
 /--
 Sample-dependent countable-class tail bound with an arbitrary pointwise upper

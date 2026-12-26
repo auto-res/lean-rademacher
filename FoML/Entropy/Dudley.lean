@@ -1178,7 +1178,7 @@ private lemma partB_bound (c_pos : 0 < c) (h' : TotallyBounded (Set.univ : Set (
         refine (mul_le_mul_iff_of_pos_left (by norm_cast; apply coveringNumber_nonzero; simp; apply ej_pos c_pos)).mpr ?_
         · norm_cast
           apply coveringNumber_antitone
-          repeat(apply ej_pos c_pos)
+          repeat (apply Set.mem_Ioi.mpr (ej_pos c_pos _))
           dsimp [ej]
           refine (div_le_div_iff_of_pos_left c_pos ?_ ?_).mpr ?_
           repeat simp

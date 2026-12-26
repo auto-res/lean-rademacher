@@ -102,7 +102,7 @@ theorem one_sub_pow_le_inv_one_add_mul {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
     (1 - p) ^ M ≤ 1 / (1 + M * p) := by
   calc (1 - p) ^ M ≤ (exp (-p)) ^ M :=
         pow_le_pow_left₀ (sub_nonneg.2 hp1) (one_sub_le_exp_neg p) M
-    _ = exp (-(M * p)) := by rw [← exp_nat_mul]; ring_nf
+    _ = exp (-(M * p)) := by rw [← exp_natCast_mul]; ring_nf
     _ ≤ 1 / (1 + M * p) := by
         rw [exp_neg, one_div]
         exact inv_anti₀ (by positivity) (by linarith [add_one_le_exp (M * p)])

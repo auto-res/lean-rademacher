@@ -119,7 +119,7 @@ lemma uniformDeviation_denseRestriction
   dsimp [uniformDeviation]
   apply separableSpaceSup_eq_real
   apply Continuous.abs
-  apply Continuous.sub
+  apply Continuous.fun_sub
   · continuity
   · have hdominated :
         ∀ h : H, ∀ᵐ ω : Ω ∂μ, ‖F h (X ω)‖ ≤ b := by

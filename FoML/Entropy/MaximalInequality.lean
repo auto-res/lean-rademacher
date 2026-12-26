@@ -63,7 +63,7 @@ theorem integrable_of_subgaussian (X : ι → Ω → ℝ) (j : ι) (r : ℝ)
     apply lintegral_mono
     intro a
     simp only
-    rw [enorm_eq_ofReal_abs (X j a)]
+    rw [eNorm_eq_ofReal_abs (X j a)]
     rw [ENNReal.ofReal_le_ofReal_iff]
     exact le_trans (by linarith) (add_one_le_exp |X j a|)
     exact exp_nonneg |X j a|
@@ -112,7 +112,7 @@ private theorem integrable_exp_of_subgaussian
   refine measurable_expt' μ (X j) t ?left.hX
   exact q
   dsimp [HasFiniteIntegral]
-  rw [lintegral_congr (by intro a; rw [enorm_eq_ofReal_abs]; simp : ∀ a, ‖rexp (t * X j a)‖ₑ = ENNReal.ofReal (rexp (t * X j a)))]
+  rw [lintegral_congr (by intro a; rw [eNorm_eq_ofReal_abs]; simp : ∀ a, ‖rexp (t * X j a)‖ₑ = ENNReal.ofReal (rexp (t * X j a)))]
   exact trans (p t) ENNReal.ofReal_lt_top
 
 private lemma enorm_mono (a b : ℝ) (p : a ≤ b) (q : 0 ≤ a):
@@ -247,11 +247,11 @@ lemma maximal_inequality_finset (n : ℕ) (s : Finset ι) (n_car : s.card = n) (
           _ = ∑ j ∈ s, ∫⁻ (a : Ω), ‖X j a‖ₑ ∂μ := by
             refine lintegral_finsetSum' s ?_
             intro b bs
-            exact AEMeasurable.enorm (q7 b bs)
+            exact AEMeasurable.eNorm (q7 b bs)
           _ < ⊤ := by
             refine ENNReal.sum_lt_top.mpr ?_
             intro a as
-            refine hasFiniteIntegral_iff_enorm.mp ?_
+            refine hasFiniteIntegral_iff_eNorm.mp ?_
             exact Integrable.hasFiniteIntegral (q a as)
       · constructor
         · change AEStronglyMeasurable (fun x => g (f x)) μ
@@ -298,7 +298,7 @@ lemma maximal_inequality_finset (n : ℕ) (s : Finset ι) (n_car : s.card = n) (
               subst n_car
               simp_all only [Nat.ofNat_nonneg, sqrt_mul, div_pos_iff_of_pos_right, sqrt_pos, Nat.ofNat_pos, mul_pos_iff_of_pos_left,f]
               apply AEMeasurable.coe_nnreal_ennreal
-              apply AEMeasurable.nnnorm
+              apply AEMeasurable.nnNorm
               apply AEMeasurable.exp
               apply AEMeasurable.const_mul
               simp_all only
@@ -307,7 +307,7 @@ lemma maximal_inequality_finset (n : ℕ) (s : Finset ι) (n_car : s.card = n) (
               intro i is
               have q0 : ∀ s, ‖rexp s‖ₑ = ENNReal.ofReal (rexp s) := by
                 intro s
-                rw [Real.enorm_eq_ofReal]
+                rw [Real.eNorm_eq_ofReal]
                 exact exp_nonneg s
               rw [q0]
               have q1 : ∫⁻ (a : Ω), ‖rexp (t * X i a)‖ₑ ∂μ = ∫⁻ (a : Ω), ENNReal.ofReal (rexp (t * X i a)) ∂μ := by
@@ -319,7 +319,7 @@ lemma maximal_inequality_finset (n : ℕ) (s : Finset ι) (n_car : s.card = n) (
             _ < ⊤ := by
               refine ENNReal.sum_lt_top.mpr ?_
               intro a as
-              exact enorm_lt_top
+              exact eNorm_lt_top
           assumption
     _ = ∫ (ω : Ω), Real.exp (Finset.sup' s H (fun j => t * (X j) ω)) ∂μ := by
       apply congrArg
@@ -547,7 +547,7 @@ lemma maximal_inequality_supR'
           apply lintegral_mono_ae
           filter_upwards
           intro a
-          have w' : ↑‖rexp (t * X j a)‖₊ = ENNReal.ofReal (rexp (t * X j a)) := Real.enorm_eq_ofReal (exp_nonneg (t * X j a))
+          have w' : ↑‖rexp (t * X j a)‖₊ = ENNReal.ofReal (rexp (t * X j a)) := Real.eNorm_eq_ofReal (exp_nonneg (t * X j a))
           rw [w']
           refine ENNReal.ofReal_le_ofReal ?h.h.h
           refine exp_le_exp.mpr ?h.h.h.a
