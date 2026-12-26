@@ -434,8 +434,8 @@ theorem rademacherComplexity_le_of_ae_empirical_le
   rw [rademacherComplexity]
   calc
     μⁿ[fun ω : Fin n → Ω ↦ empiricalRademacherComplexity n f (X ∘ ω)]
-        ≤ μⁿ[fun _ω : Fin n → Ω ↦ C] :=
-      integral_mono_ae
+        ≤ μⁿ[fun _ω : Fin n → Ω ↦ C] := by
+      exact integral_mono_ae
         (μ := μⁿ)
         (f := fun ω : Fin n → Ω ↦ empiricalRademacherComplexity n f (X ∘ ω))
         (g := fun _ω : Fin n → Ω ↦ C)
@@ -748,7 +748,7 @@ theorem integrable_sup_abs_integral_sum_sub {X : Ω → Z} [inst_2 : Nonempty ι
                 · constructor
                   · refine AEStronglyMeasurable.const_add ?hg.left.hf (∑ x : Fin n, f i (X (ω' x)))
                     refine aestronglyMeasurable_iff_aemeasurable.mpr ?hg.left.hf.a
-                    refine AEMeasurable.neg ?hg.left.hf.a.hf
+                    refine AEMeasurable.fun_neg ?hg.left.hf.a.hf
                     have w : ∀ (x_1 : Fin n), (AEMeasurable (fun a ↦ f i (X (a x_1))) μⁿ) := by
                       intro x_1
                       exact Integrable.aemeasurable (integrable_eval_comp hf hf' i x_1)
@@ -796,7 +796,7 @@ theorem integrable_sup_abs_integral_sum_sub {X : Ω → Z} [inst_2 : Nonempty ι
             linarith
           · have p : (∫ (x : Fin n → Ω), ∑ x : Fin n, f i (X (ω' x)) - ∑ x_1 : Fin n, f i (X (x x_1)) ∂μⁿ) ≤ (∫ (x : Fin n → Ω), ↑n * (b + b) ∂μⁿ) := by
               apply integral_mono
-              apply Integrable.sub
+              apply Integrable.sub'
               constructor
               exact aestronglyMeasurable_const
               exact hasFiniteIntegral_const (∑ x : Fin n, f i (X (ω' x)))
@@ -1382,17 +1382,17 @@ theorem expectation_le_rademacher {X : Ω → Z} [Nonempty ι] [Countable ι]
         apply Measurable.max
         refine Finset.measurable_sum Finset.univ ?_
         intro i_1 hi_1
-        apply Measurable.sub
+        apply Measurable.fun_sub
         apply (hf i).comp
         refine Measurable.eval ?_
         exact measurable_fst
         apply (hf i).comp
         refine Measurable.eval ?_
         exact measurable_snd
-        apply Measurable.neg
+        apply Measurable.fun_neg
         refine Finset.measurable_sum Finset.univ ?_
         intro i_1 hi_1
-        apply Measurable.sub
+        apply Measurable.fun_sub
         apply (hf i).comp
         refine Measurable.eval ?_
         exact measurable_fst

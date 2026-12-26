@@ -71,7 +71,7 @@ theorem cgf_le_quadratic_of_nonneg [IsProbabilityMeasure μ] (t a b : ℝ) {X : 
     set g' : ℝ → ℝ := fun x ↦ - f'' x * (t - x) + A * (t - x)
     have q3 : ∀ x : ℝ, HasDerivAt g (g' x) x := by
       intro x
-      apply HasDerivAt.add
+      apply HasDerivAt.fun_add
       · rw [← (by ring : 0 - f' x + (f' x - f'' x * (t - x)) = - f'' x * (t - x))]
         apply ((hasDerivAt_const x _).sub (cgf_deriv_one a b hX h x)).add
         have p : f'' x =
@@ -95,11 +95,10 @@ theorem cgf_le_quadratic_of_nonneg [IsProbabilityMeasure μ] (t a b : ℝ) {X : 
         apply HasDerivAt.const_mul
         rw [(by ext x; ring : (fun y ↦ (y - t) ^ 2) = (fun y ↦ y ^ 2 - 2 * t * y + t ^ 2)),
             (by ring : (2 * (x - t)) = 2 * (x ^ (2 - 1)) - 2 * t + 0)]
-        apply HasDerivAt.add
-        apply HasDerivAt.add
+        apply HasDerivAt.fun_add
+        apply HasDerivAt.fun_sub
         apply hasDerivAt_pow
-        rw [(by ext x; ring : (fun x ↦ -(2 * t * x)) = (fun x ↦ (x * -(2 * t))))]
-        apply hasDerivAt_mul_const
+        exact hasDerivAt_const_mul (2 * t)
         apply hasDerivAt_const
     have q4 : ∃ c ∈ (Set.Ioo 0 t), g' c = 0 := by
       apply exists_hasDerivAt_eq_zero (lt_of_le_of_ne ht fun a ↦ w (a.symm))
@@ -131,13 +130,13 @@ theorem cgf_le_quadratic_of_nonneg [IsProbabilityMeasure μ] (t a b : ℝ) {X : 
     rw [cq']
     calc
     _ ≤ ((b - a) / 2) ^ 2 * t ^ 2 / 2 := by
-      apply mul_le_mul_of_nonneg_right
+      apply div_le_div_of_nonneg_right
       apply mul_le_mul_of_nonneg_right
       dsimp [f'']
       have _ : IsProbabilityMeasure (μ.tilted fun ω ↦ t * X ω) :=
         isProbabilityMeasure_tilted (integrable_expt_bound hX h)
       exact tilt_var_bound a b c h hX
-      exact sq_nonneg t; simp only [inv_nonneg, Nat.ofNat_nonneg]
+      exact sq_nonneg t; exact zero_le_two
     _ = t ^ 2 * (b - a) ^ 2 / 8 := by ring
   exact s
 
