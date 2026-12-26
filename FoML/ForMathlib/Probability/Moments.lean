@@ -181,7 +181,7 @@ theorem tilt_second_deriv [IsFiniteMeasure μ] (t a b : ℝ)
         · exact abs_nonneg t
   · dsimp only [e']
     rw [aestronglyMeasurable_iff_aemeasurable]
-    apply AEMeasurable.mul
+    apply AEMeasurable.fun_mul
     · apply Measurable.comp_aemeasurable' _ _
       · exact measurable_exp
       · exact hX.const_mul t
@@ -275,7 +275,7 @@ theorem integral_tilted [IsFiniteMeasure μ]
     simp only
     ring
   _ = (∫ ω, rexp (t * X ω) * f (X ω) ∂μ) / μ[fun ω ↦ rexp (t * X ω)] :=
-    integral_div (μ[fun ω ↦ rexp (t * X ω)]) fun a ↦ rexp (t * X a) * f (X a)
+    integral_div (L := ℝ) (μ[fun ω ↦ rexp (t * X ω)]) fun a ↦ rexp (t * X a) * f (X a)
 
 /-! ### Derivatives of cumulant-/
 

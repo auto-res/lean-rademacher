@@ -223,9 +223,6 @@ theorem stdGaussianPi_map_sub {i j : Fin n} (hij : i ≠ j) :
       (hasLaw_eval_stdGaussianPi i).variance_eq, (hasLaw_eval_stdGaussianPi j).variance_eq,
       variance_id_gaussianReal]
     norm_num
-  rw [hmean, hvar]
-  congr 1
-  ext
-  simp
+  rw [hmean, hvar, Real.toNNReal_ofNat]
 
 end FoML.ToMathlib

@@ -50,7 +50,7 @@ theorem coveringNumber_nonzero {X : Type*} [PseudoMetricSpace X] {A : Set X} (hs
     0 < coveringNumber ha ε := by
   dsimp [coveringNumber]
   simp [hε]
-  exact Set.nonempty_iff_ne_empty.mp hs
+  exact hs
 
 theorem coveringNumber_aemeasurable {X : Type*} [PseudoMetricSpace X] {A : Set X} (ha : TotallyBounded A) :
   AEMeasurable (coveringNumber ha) MeasureTheory.volume := by

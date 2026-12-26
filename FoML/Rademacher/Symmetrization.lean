@@ -424,7 +424,7 @@ theorem integrable₂ [Countable ι] [Nonempty ι]
     intro σ _
     apply Measurable.iSup
     intro I
-    apply Measurable.add
+    apply Measurable.fun_add
     · apply Finset.measurable_sum Finset.univ
       intro i _
       apply Measurable.const_mul
@@ -458,7 +458,7 @@ theorem integrable₃ [Countable ι] [Nonempty ι]
     intro σ _
     apply Measurable.iSup
     intro I
-    apply Measurable.add
+    apply Measurable.fun_add
     · apply Finset.measurable_sum Finset.univ
       intro i _
       apply Measurable.const_mul
@@ -629,7 +629,6 @@ lemma aux₃ [Countable ι] [Nonempty ι] (h𝓕 : ∀ I : ι, Measurable (f I �
             congr
             simp only [not_lt] at h
             exact Fin.last_le_iff.mp h
-        dsimp only [Fin.snocEquiv, Equiv.coe_fn_mk]
         rw [this, Fin.sum_snoc, add_assoc]
       _ = (((μ.prod μ).prod μ2n).map (Fin.snocEquiv fun _ ↦ (Ω × Ω)))[(fun ω : Fin (n+1) → Ω × Ω
         ↦ 2⁻¹ ^ (n+1) * ∑ σ : Signs (n + 1), (⨆ I : ι, ∑ i : Fin (n+1), σ i * (f I (X (ω i).1) - f I (X (ω i).2)) + c I))] := by
